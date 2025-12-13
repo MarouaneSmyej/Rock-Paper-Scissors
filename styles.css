@@ -12,7 +12,7 @@ body {
 .container
 {
     display: flex;
-    height : 65vh;
+    height : 60vh;
     width : 80vh;
     flex-direction: column;
     justify-content: space-around;
@@ -33,6 +33,11 @@ body {
     border-color:aliceblue;
     height : 100px;
     width: 200px;
+    font-size: 17px;;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold ;
 }
 
 button {
@@ -42,4 +47,5 @@ button {
     border-color:rgb(185, 13, 79);
     height : 100px;
     width: 200px;
+    font-size: large;
 }

@@ -29,16 +29,21 @@ function playRound(humanSelection)
     const computerSelection = getComputerChoice();
     if (humanSelection == computerSelection)
         scoreDisplay.textContent = `That's a tie ! (${humanScore}-${computerScore})`;
-    else if ((humanSelection == "rock" && computerSelection == "paper") 
-        || (humanSelection == "paper" && computerSelection=="scissors") 
-        || (humanSelection == "scissors" && computerSelection == "rock")){ 
-            ++computerScore; 
-            scoreDisplay.textContent = `You lost this round ${humanScore}-${computerScore}`;
+    else if (humanScore != 5 && computerScore != 5){
+         if ((humanSelection == "rock" && computerSelection == "paper") 
+            || (humanSelection == "paper" && computerSelection=="scissors") 
+            || (humanSelection == "scissors" && computerSelection == "rock")){ 
+                ++computerScore; 
+                scoreDisplay.textContent = `You lost this round ${humanScore}-${computerScore}`;
         }
-    else {
-        ++humanScore; 
-        scoreDisplay.textContent = `You won this round (${humanScore}-${computerScore})`;
+        else {
+            ++humanScore; 
+            scoreDisplay.textContent = `You won this round (${humanScore}-${computerScore})`;
+        }
     }
+    if (humanScore == 5)
+        scoreDisplay.textContent = "You won !!";
+    else if (computerScore == 5)
+        scoreDisplay.textContent = "You lost :(";
 }
-
 
