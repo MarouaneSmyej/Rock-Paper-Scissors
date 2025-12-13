@@ -4,54 +4,41 @@ function getComputerChoice () {
         return "rock";
     }
     else if (n == 2){
-        return "papper";
+        return "paper";
     }
     else {
-        return "scissor";
+        return "scissors";
     }
-}
-
-function getHumanChoice() {
-    let choice = prompt("What is your move:")
-    choice = choice.toLowerCase();
-    while (choice != "rock" && choice != "papper" && choice != "scissor") {
-        choice = prompt("Please enter an approriate value: ");
-        choice = choice.toLowerCase();
-    }
-    choice = choice.toLowerCase();
-    return choice;
 }
 
 let humanScore = 0;
 let computerScore = 0;
+let btn = document.querySelectorAll(".move");
+let scoreDisplay = document.querySelector(".score");
 
-function playRound ()
+btn.forEach(button => {
+    button.addEventListener("click", (e) => {
+        if (humanScore == 5 || computerScore == 5)
+            return ;
+        return playRound(e.target.id);
+    })
+});
+
+function playRound(humanSelection)
 {
-    const humanSelection = getHumanChoice();
     const computerSelection = getComputerChoice();
-    while (humanSelection == computerSelection) {
-        return playRound();
-    }
-    if ((humanSelection == "rock" && computerSelection == "papper") || (humanSelection == "papper" && computerSelection=="scissor") 
-        || (humanSelection == "scissor" && computerSelection == "rock")){
-            ++computerScore;
-            console.log("you lost this round (" + humanScore + "-" + computerScore + ")");
-    }
+    if (humanSelection == computerSelection)
+        scoreDisplay.textContent = `That's a tie ! (${humanScore}-${computerScore})`;
+    else if ((humanSelection == "rock" && computerSelection == "paper") 
+        || (humanSelection == "paper" && computerSelection=="scissors") 
+        || (humanSelection == "scissors" && computerSelection == "rock")){ 
+            ++computerScore; 
+            scoreDisplay.textContent = `You lost this round ${humanScore}-${computerScore}`;
+        }
     else {
-        ++humanScore;
-        console.log("you won this round (" + humanScore + "-" + computerScore + ")");
+        ++humanScore; 
+        scoreDisplay.textContent = `You won this round (${humanScore}-${computerScore})`;
     }
 }
 
-function playGame() {
-    while (humanScore != 5 && computerScore != 5) {
-        playRound();
-    }
-    if (humanScore == 5){
-        return "You won !!";
-    }
-    else {
-        return "You lost :(";
-    }
-}
- console.log(playGame());
+

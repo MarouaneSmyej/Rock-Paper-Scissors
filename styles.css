@@ -12,8 +12,10 @@ body {
 .container
 {
     display: flex;
+    height : 65vh;
+    width : 80vh;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
     background-color: rgb(150, 11, 39);
     color: aliceblue;
@@ -28,12 +30,16 @@ body {
     background-color: aliceblue;
     color: rgb(44, 4, 4);
     border-radius: 5px;
-    border-color:rgb(185, 13, 79);
+    border-color:aliceblue;
+    height : 100px;
+    width: 200px;
 }
 
-.button {
+button {
     color: rgb(44, 4, 4);
     background-color: aliceblue;
     border-radius: 5px;
     border-color:rgb(185, 13, 79);
+    height : 100px;
+    width: 200px;
 }
